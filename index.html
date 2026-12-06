@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
   <style>
-    /* ตั้งค่าฟอนต์หลักและพื้นหลังโทนชมพูพาสเทล-ขาวสไตล์ลูกคุณหนู */
+    /* ตั้งค่าตัวแปรสีและพื้นหลังโทนชมพูพาสเทล-ขาวสไตล์ลูกคุณหนู */
     :root {
       --royal-bg-top: #fff9fb;
       --royal-bg-mid: #ffeef4;
@@ -29,7 +29,7 @@
       background-image:
         radial-gradient(circle at 14% 16%, rgba(251, 207, 232, 0.72) 0%, transparent 45%),
         radial-gradient(circle at 86% 14%, rgba(254, 215, 226, 0.76) 0%, transparent 46%),
-        radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.7) 0%, transparent 64%),
+        radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.72) 0%, transparent 64%),
         radial-gradient(circle at 82% 88%, rgba(249, 168, 212, 0.44) 0%, transparent 48%),
         linear-gradient(165deg, var(--royal-bg-top) 0%, var(--royal-bg-mid) 54%, var(--royal-bg-bot) 100%);
       color: var(--royal-ink);
@@ -37,7 +37,7 @@
       overflow-x: hidden;
     }
 
-    /* ลวดลายลูกไม้และจุดไข่มุกจางๆ บนฉากหลัง */
+    /* ลวดลายจุดไข่มุกและลูกไม้จางๆ บนฉากหลัง */
     .royal-lace-pattern {
       background-image:
         radial-gradient(rgba(219, 112, 147, 0.14) 1.25px, transparent 1.25px),
@@ -60,7 +60,7 @@
         0 0 0 4px rgba(255, 255, 255, 0.85);
     }
 
-    /* การ์ดหลักโทนขาว-ชมพูละมุนพร้อมขอบทองบางๆ */
+    /* การ์ดโปรไฟล์หลักโทนขาว-ชมพูละมุน */
     .royal-card {
       background: rgba(255, 252, 254, 0.9);
       backdrop-filter: blur(14px);
@@ -70,7 +70,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
-    /* โหมด Clean Card View ลดองค์ประกอบตกแต่งรอบนอกให้คลีนขึ้น */
+    /* สไตล์เมื่อสลับไปโหมด Clean Card View */
     body.clean-mode .royal-decor-layer {
       opacity: 0;
       pointer-events: none;
@@ -119,39 +119,34 @@
   </style>
 </head>
 <body class="antialiased selection:bg-pink-200 selection:text-pink-950">
-  <!-- ชั้นพื้นหลังพาสเทล ลวดลายลูกไม้ และเงามาสคอตซอฟต์โฟกัส (ซ่อนในโหมด Clean Card View) -->
+  <!-- ชั้นพื้นหลังพาสเทล เงามาสคอตซอฟต์โฟกัส และองค์ประกอบตกแต่ง (ซ่อนในโหมด Clean Card View) -->
   <div aria-hidden="true" class="royal-decor-layer fixed inset-0 z-0 overflow-hidden pointer-events-none select-none">
-    <!-- แสงพาสเทลนุ่มๆ มุมบนและมุมล่าง -->
+    <!-- แสงพาสเทลนุ่มๆ -->
     <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-pink-200/45 blur-3xl"></div>
     <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-rose-200/45 blur-3xl"></div>
 
-    <!-- เงามาสคอตสวมมงกุฎสไตล์ลูกคุณหนูแบบเบลอละมุนด้านหลัง -->
+    <!-- เงามาสคอต lookkhunnoo แบบซอฟต์โฟกัสด้านหลัง -->
     <div class="mascot-backdrop-blur absolute inset-0 flex items-center justify-center opacity-30">
-      <!-- โหลดภาพมาสคอตจากไฟล์ในเครื่อง (รองรับ lookkhunnoo.jpg หรือ image_073d25.jpg และสำรองด้วย SVG เมื่อยังไม่พบไฟล์) -->
       <img
         id="bg-mascot-img"
-        src="lookkhunnoo.jpg"
+        src="image_07b17f.jpg"
         alt=""
-        data-fallbacks="image_073d25.jpg"
+        data-fallbacks="lookkhunnoo_2.jpg|image_073d25.jpg"
         data-svg-fallback="bg-mascot-svg"
         onerror="handleLocalImageError(this)"
         class="w-[26rem] h-[26rem] sm:w-[34rem] sm:h-[34rem] object-contain rounded-full"
       />
       <svg id="bg-mascot-svg" viewBox="0 0 320 320" class="hidden w-[26rem] h-[26rem] sm:w-[34rem] sm:h-[34rem]" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- แผงคอสีเหลืองทองพาสเทลด้านหลังมาสคอต -->
         <circle cx="160" cy="152" r="96" fill="#fde68a" fill-opacity="0.7" />
-        <!-- หูซ้าย-ขวา -->
         <circle cx="82" cy="126" r="30" fill="#fbcfe8" />
         <circle cx="238" cy="126" r="30" fill="#fbcfe8" />
-        <!-- ใบหน้าและลำตัวมาสคอต -->
         <circle cx="160" cy="156" r="74" fill="#f3e8ff" fill-opacity="0.75" />
         <rect x="116" y="210" width="88" height="72" rx="34" fill="#fce7f3" />
-        <!-- มงกุฎทองด้านบน -->
         <path d="M124 88L134 56L160 76L186 56L196 88H124Z" fill="#fcd34d" stroke="#eab308" stroke-width="3" stroke-linejoin="round" />
       </svg>
     </div>
 
-    <!-- ประกายดาวและไข่มุกตกแต่งฉากหลัง -->
+    <!-- ประกายดาวตกแต่งฉากหลัง -->
     <svg class="hidden sm:block absolute top-14 left-12 w-7 h-7 text-amber-300/80 float-gentle" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
     </svg>
@@ -168,14 +163,12 @@
     <!-- แถบปุ่มสลับมุมมองด้านบนของการ์ด -->
     <div class="w-full max-w-xl mb-4 flex flex-wrap items-center justify-between gap-2">
       <span class="royal-decor-layer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 border border-pink-200/80 text-xs sm:text-sm font-medium text-pink-700 shadow-sm">
-        <!-- ไอคอนมงกุฎ -->
         <svg class="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M3 18h18l-1.5-9-4.5 4-3-6-3 6-4.5-4L3 18zm1 2h16v2H4v-2z" />
         </svg>
         <span>Royal Pastel Profile</span>
       </span>
 
-      <!-- ปุ่มสลับระหว่าง Royal Mascot View และ Clean Card View -->
       <div class="inline-flex items-center gap-2 ml-auto">
         <button
           id="btn-view-mode"
@@ -184,7 +177,6 @@
           aria-pressed="false"
           class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white/95 hover:bg-pink-50 text-pink-800 border border-pink-200 shadow-sm hover:shadow transition cursor-pointer"
         >
-          <!-- ไอคอนโบว์ -->
           <svg class="w-4 h-4 text-pink-500 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M11.2 12L5.4 7.6C4.1 6.6 2.5 7.5 2.5 9.2v5.6c0 1.7 1.6 2.6 2.9 1.6L11.2 12zm1.6 0l5.8 4.4c1.3 1 2.9.1 2.9-1.6V9.2c0-1.7-1.6-2.6-2.9-1.6L12.8 12z" />
             <circle cx="12" cy="12" r="2.2" />
@@ -208,17 +200,16 @@
     <article class="royal-card w-full max-w-xl rounded-3xl overflow-hidden">
       <!-- ส่วนหัวการ์ดไล่เฉดชมพูพาสเทล-ขาว -->
       <div class="relative pt-8 pb-6 px-6 sm:px-8 bg-gradient-to-b from-pink-100/90 via-rose-50/70 to-transparent border-b border-pink-100 text-center">
-        <!-- ป้ายสติ๊กเกอร์มาสคอตลูกคุณหนู (สามารถสลับซ่อน/แสดงได้) -->
+        <!-- ป้ายสติ๊กเกอร์มาสคอตลูกคุณหนู -->
         <div
           id="mascot-sticker-badge"
           class="royal-decor-layer float-gentle absolute top-4 right-4 sm:top-5 sm:right-6 flex items-center gap-2 bg-white/95 pl-2 pr-3.5 py-1.5 rounded-full border border-pink-200 shadow-sm"
         >
-          <!-- สติ๊กเกอร์มาสคอตโหลดจากไฟล์ lookkhunnoo.jpg (สำรองเป็น image_073d25.jpg และไอคอน SVG) -->
           <img
             id="mascot-sticker-img"
-            src="lookkhunnoo.jpg"
+            src="image_07b17f.jpg"
             alt="สติ๊กเกอร์มาสคอต Lookkhunnoo"
-            data-fallbacks="image_073d25.jpg"
+            data-fallbacks="lookkhunnoo_2.jpg|image_073d25.jpg"
             data-svg-fallback="mascot-sticker-svg"
             onerror="handleLocalImageError(this)"
             class="w-9 h-9 rounded-full object-cover object-top bg-pink-50 p-0.5 border border-pink-200/80 shrink-0"
@@ -238,9 +229,8 @@
           </div>
         </div>
 
-        <!-- กรอบรูปโปรไฟล์หลักพร้อมมงกุฎและโบว์ประดับ -->
+        <!-- กรอบรูปโปรไฟล์หลักพร้อมมงกุฎและโบว์ -->
         <div class="relative inline-flex flex-col items-center">
-          <!-- มงกุฎทองด้านบนกรอบรูป -->
           <div class="royal-decor-layer -mb-2.5 z-20 inline-flex items-center justify-center w-11 h-8 rounded-full bg-white/95 border border-amber-200 shadow-sm text-amber-500" aria-hidden="true">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
               <path d="M3 18h18l-1.5-9-4.5 4-3-6-3 6-4.5-4L3 18zm1 2h16v2H4v-2z" />
@@ -248,12 +238,11 @@
           </div>
 
           <div class="royal-avatar-ring relative w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5">
-            <!-- โหลดรูปโปรไฟล์จากไฟล์ในเครื่องตามลำดับ: profile.jpg -> โฟร์ท ณัฐวรรธน์ 10.jpg -> image_073d1c.jpg -->
             <img
               id="profile-avatar"
-              src="profile.jpg"
+              src="image_07b1a2.jpg"
               alt="รูปโปรไฟล์ ณัฐวรรธน์ จิโรชน์ธิกุล"
-              data-fallbacks="โฟร์ท ณัฐวรรธน์ 10.jpg|image_073d1c.jpg"
+              data-fallbacks="profile.jpg|image_073d1c.jpg"
               data-svg-fallback="profile-avatar-svg"
               onerror="handleLocalImageError(this)"
               class="w-full h-full rounded-full object-cover object-top bg-pink-50"
@@ -265,7 +254,6 @@
             </svg>
           </div>
 
-          <!-- โบว์ชมพูพาสเทลด้านล่างกรอบรูป -->
           <div class="royal-decor-layer -mt-3 z-20 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white border border-pink-200 shadow-sm text-pink-500" aria-hidden="true">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M11.2 12L5.4 7.6C4.1 6.6 2.5 7.5 2.5 9.2v5.6c0 1.7 1.6 2.6 2.9 1.6L11.2 12zm1.6 0l5.8 4.4c1.3 1 2.9.1 2.9-1.6V9.2c0-1.7-1.6-2.6-2.9-1.6L12.8 12z" />
@@ -284,7 +272,7 @@
         </p>
       </div>
 
-      <!-- รายละเอียดข้อมูลโปรไฟล์ทั้ง 4 รายการ -->
+      <!-- รายละเอียดข้อมูลโปรไฟล์ -->
       <div class="p-6 sm:p-8 space-y-4">
         <div class="rounded-2xl bg-pink-50/70 border border-pink-100 p-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
           <span class="text-xs sm:text-sm font-semibold text-pink-700 shrink-0">ชื่อ-นามสกุล</span>
@@ -308,25 +296,25 @@
           </p>
         </div>
 
-        <!-- คำแนะนำสั้นๆ สำหรับใส่ไฟล์รูปภาพในเครื่อง -->
+        <!-- คำแนะนำการจัดวางไฟล์รูปภาพในโฟลเดอร์เดียวกัน -->
         <details class="rounded-2xl bg-rose-50/60 border border-pink-200/70 px-4 py-3 text-xs text-pink-900/85">
           <summary class="font-medium text-pink-800 cursor-pointer select-none">
-            วิธีวางไฟล์รูปภาพในเครื่องสำหรับรูปโปรไฟล์และมาสคอต
+            วิธีวางไฟล์รูปภาพในโฟลเดอร์เดียวกันสำหรับรูปโปรไฟล์และมาสคอต
           </summary>
           <div class="mt-2 space-y-1.5 leading-relaxed text-pink-900/75">
             <p>
-              วางไฟล์รูปภาพไว้ในโฟลเดอร์เดียวกับ <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">index.html</code> โดยตั้งชื่อให้ตรงกับพาธสัมพัทธ์ที่ตั้งไว้:
+              วางไฟล์รูปภาพไว้ในโฟลเดอร์เดียวกับ <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">index.html</code> โดยตั้งชื่อให้ตรงกับลำดับพาธสัมพัทธ์ที่ตั้งไว้:
             </p>
             <ul class="list-disc pl-5 space-y-1">
               <li>
-                <strong>รูปโปรไฟล์:</strong> ใช้ <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">profile.jpg</code> (หากไม่มีระบบจะลองหา <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">โฟร์ท ณัฐวรรธน์ 10.jpg</code> หรือ <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">image_073d1c.jpg</code> ให้อัตโนมัติ)
+                <strong>รูปโปรไฟล์:</strong> ตรวจสอบ <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">image_07b1a2.jpg</code> เป็นลำดับแรก หากไม่มีระบบจะลอง <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">profile.jpg</code> และ <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">image_073d1c.jpg</code> ตามลำดับ
               </li>
               <li>
-                <strong>เงาพื้นหลังและสติ๊กเกอร์มาสคอต:</strong> ใช้ <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">lookkhunnoo.jpg</code> (หากไม่มีระบบจะลองหา <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">image_073d25.jpg</code> ให้อัตโนมัติ)
+                <strong>เงาพื้นหลังและสติ๊กเกอร์มาสคอต:</strong> ตรวจสอบ <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">image_07b17f.jpg</code> เป็นลำดับแรก หากไม่มีระบบจะลอง <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">lookkhunnoo_2.jpg</code> และ <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">image_073d25.jpg</code> ตามลำดับ
               </li>
             </ul>
             <p>
-              หากยังไม่ได้วางไฟล์ในโฟลเดอร์ หน้าเว็บจะแสดงภาพสำรองอัตโนมัติโดยไม่เกิดรูปเสีย และเมื่อวางไฟล์แล้วสามารถรีเฟรชหน้าเว็บได้ทันที
+              หากยังไม่มีไฟล์ในโฟลเดอร์ ระบบจะแสดงภาพสำรอง SVG ให้อัตโนมัติ และเมื่อวางไฟล์แล้วสามารถรีเฟรชหน้าเว็บได้ทันที
             </p>
           </div>
         </details>
@@ -336,7 +324,7 @@
 
   <script>
     /**
-     * ลองโหลดชื่อไฟล์สำรองในโฟลเดอร์เดียวกันตามลำดับ และสลับไปใช้ภาพ SVG สำรองหากยังไม่มีไฟล์นั้น
+     * ตรวจสอบไฟล์สำรองในโฟลเดอร์เดียวกันตามลำดับ และสลับไปใช้ภาพ SVG สำรองหากไม่พบไฟล์ใดเลย
      */
     function handleLocalImageError(img) {
       if (!img) return;
