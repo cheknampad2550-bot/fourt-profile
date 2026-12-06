@@ -127,7 +127,17 @@
 
     <!-- เงามาสคอตสวมมงกุฎสไตล์ลูกคุณหนูแบบเบลอละมุนด้านหลัง -->
     <div class="mascot-backdrop-blur absolute inset-0 flex items-center justify-center opacity-30">
-      <svg viewBox="0 0 320 320" class="w-[26rem] h-[26rem] sm:w-[34rem] sm:h-[34rem]" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- โหลดภาพมาสคอตจากไฟล์ในเครื่อง (รองรับ lookkhunnoo.jpg หรือ image_073d25.jpg และสำรองด้วย SVG เมื่อยังไม่พบไฟล์) -->
+      <img
+        id="bg-mascot-img"
+        src="lookkhunnoo.jpg"
+        alt=""
+        data-fallbacks="image_073d25.jpg"
+        data-svg-fallback="bg-mascot-svg"
+        onerror="handleLocalImageError(this)"
+        class="w-[26rem] h-[26rem] sm:w-[34rem] sm:h-[34rem] object-contain rounded-full"
+      />
+      <svg id="bg-mascot-svg" viewBox="0 0 320 320" class="hidden w-[26rem] h-[26rem] sm:w-[34rem] sm:h-[34rem]" fill="none" xmlns="http://www.w3.org/2000/svg">
         <!-- แผงคอสีเหลืองทองพาสเทลด้านหลังมาสคอต -->
         <circle cx="160" cy="152" r="96" fill="#fde68a" fill-opacity="0.7" />
         <!-- หูซ้าย-ขวา -->
@@ -203,8 +213,17 @@
           id="mascot-sticker-badge"
           class="royal-decor-layer float-gentle absolute top-4 right-4 sm:top-5 sm:right-6 flex items-center gap-2 bg-white/95 pl-2 pr-3.5 py-1.5 rounded-full border border-pink-200 shadow-sm"
         >
-          <!-- สติ๊กเกอร์ SVG มาสคอตสวมมงกุฎสไตล์ลูกคุณหนู -->
-          <svg class="w-9 h-9 rounded-full bg-pink-50 p-1 border border-pink-200/80 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <!-- สติ๊กเกอร์มาสคอตโหลดจากไฟล์ lookkhunnoo.jpg (สำรองเป็น image_073d25.jpg และไอคอน SVG) -->
+          <img
+            id="mascot-sticker-img"
+            src="lookkhunnoo.jpg"
+            alt="สติ๊กเกอร์มาสคอต Lookkhunnoo"
+            data-fallbacks="image_073d25.jpg"
+            data-svg-fallback="mascot-sticker-svg"
+            onerror="handleLocalImageError(this)"
+            class="w-9 h-9 rounded-full object-cover object-top bg-pink-50 p-0.5 border border-pink-200/80 shrink-0"
+          />
+          <svg id="mascot-sticker-svg" class="hidden w-9 h-9 rounded-full bg-pink-50 p-1 border border-pink-200/80 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <path d="M22 14L25 6L32 11L39 6L42 14H22Z" fill="#facc15" stroke="#ca8a04" stroke-width="2" stroke-linejoin="round" />
             <circle cx="15" cy="28" r="7" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5" />
             <circle cx="49" cy="28" r="7" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5" />
@@ -229,17 +248,21 @@
           </div>
 
           <div class="royal-avatar-ring relative w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5">
-            <!--
-              คำแนะนำการเปลี่ยนรูปในเครื่อง:
-              แทนที่ค่า data:image/svg+xml ด้านล่างด้วยชื่อไฟล์รูปภาพในโฟลเดอร์เดียวกัน
-              เช่น src="image_073d1c.jpg" (หรือเปลี่ยน src ของเงามาสคอตเป็น src="image_073d25.jpg")
-            -->
+            <!-- โหลดรูปโปรไฟล์จากไฟล์ในเครื่องตามลำดับ: profile.jpg -> โฟร์ท ณัฐวรรธน์ 10.jpg -> image_073d1c.jpg -->
             <img
               id="profile-avatar"
-              src="data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fce7f3'/%3E%3Cstop offset='55%25' stop-color='%23fdf2f8'/%3E%3Cstop offset='100%25' stop-color='%23fef3c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='400' rx='200' fill='url(%23bg)'/%3E%3Ccircle cx='200' cy='158' r='64' fill='%23f3c6dc'/%3E%3Cpath d='M92 344c12-62 56-94 108-94s96 32 108 94' fill='%23fbcfe8'/%3E%3Ctext x='200' y='374' text-anchor='middle' font-family='sans-serif' font-size='20' font-weight='600' fill='%23831843'%3E%E0%B8%93%E0%B8%B1%E0%B8%90%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%98%E0%B9%8C%3C/text%3E%3C/svg%3E"
+              src="profile.jpg"
               alt="รูปโปรไฟล์ ณัฐวรรธน์ จิโรชน์ธิกุล"
+              data-fallbacks="โฟร์ท ณัฐวรรธน์ 10.jpg|image_073d1c.jpg"
+              data-svg-fallback="profile-avatar-svg"
+              onerror="handleLocalImageError(this)"
               class="w-full h-full rounded-full object-cover object-top bg-pink-50"
             />
+            <svg id="profile-avatar-svg" viewBox="0 0 400 400" class="hidden w-full h-full rounded-full bg-pink-50" fill="none" aria-hidden="true">
+              <rect width="400" height="400" rx="200" fill="#fce7f3" />
+              <circle cx="200" cy="158" r="64" fill="#f9a8d4" />
+              <path d="M92 344c12-62 56-94 108-94s96 32 108 94" fill="#fbcfe8" />
+            </svg>
           </div>
 
           <!-- โบว์ชมพูพาสเทลด้านล่างกรอบรูป -->
@@ -288,17 +311,64 @@
         <!-- คำแนะนำสั้นๆ สำหรับใส่ไฟล์รูปภาพในเครื่อง -->
         <details class="rounded-2xl bg-rose-50/60 border border-pink-200/70 px-4 py-3 text-xs text-pink-900/85">
           <summary class="font-medium text-pink-800 cursor-pointer select-none">
-            วิธีเปลี่ยนรูปโปรไฟล์และเงามาสคอตเป็นไฟล์รูปภาพในเครื่อง
+            วิธีวางไฟล์รูปภาพในเครื่องสำหรับรูปโปรไฟล์และมาสคอต
           </summary>
-          <p class="mt-2 leading-relaxed text-pink-900/75">
-            วางไฟล์รูปภาพไว้ในโฟลเดอร์เดียวกับ <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">index.html</code> แล้วเปลี่ยนค่า <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">src</code> ของรูปโปรไฟล์เป็นชื่อไฟล์ภาพบุคคล (เช่น <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">image_073d1c.jpg</code>) และนำภาพมาสคอต (เช่น <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">image_073d25.jpg</code>) มาใช้เป็นชั้นฉากหลังหรือสติ๊กเกอร์ได้ทันทีโดยไม่ต้องพึ่งลิงก์ภายนอก
-          </p>
+          <div class="mt-2 space-y-1.5 leading-relaxed text-pink-900/75">
+            <p>
+              วางไฟล์รูปภาพไว้ในโฟลเดอร์เดียวกับ <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">index.html</code> โดยตั้งชื่อให้ตรงกับพาธสัมพัทธ์ที่ตั้งไว้:
+            </p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>
+                <strong>รูปโปรไฟล์:</strong> ใช้ <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">profile.jpg</code> (หากไม่มีระบบจะลองหา <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">โฟร์ท ณัฐวรรธน์ 10.jpg</code> หรือ <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">image_073d1c.jpg</code> ให้อัตโนมัติ)
+              </li>
+              <li>
+                <strong>เงาพื้นหลังและสติ๊กเกอร์มาสคอต:</strong> ใช้ <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">lookkhunnoo.jpg</code> (หากไม่มีระบบจะลองหา <code class="px-1.5 py-0.5 rounded bg-white border border-pink-200">image_073d25.jpg</code> ให้อัตโนมัติ)
+              </li>
+            </ul>
+            <p>
+              หากยังไม่ได้วางไฟล์ในโฟลเดอร์ หน้าเว็บจะแสดงภาพสำรองอัตโนมัติโดยไม่เกิดรูปเสีย และเมื่อวางไฟล์แล้วสามารถรีเฟรชหน้าเว็บได้ทันที
+            </p>
+          </div>
         </details>
       </div>
     </article>
   </main>
 
   <script>
+    /**
+     * ลองโหลดชื่อไฟล์สำรองในโฟลเดอร์เดียวกันตามลำดับ และสลับไปใช้ภาพ SVG สำรองหากยังไม่มีไฟล์นั้น
+     */
+    function handleLocalImageError(img) {
+      if (!img) return;
+
+      const rawQueue = img.dataset.fallbackQueue !== undefined
+        ? img.dataset.fallbackQueue
+        : (img.dataset.fallbacks || '');
+
+      const queue = rawQueue
+        .split('|')
+        .map(name => name.trim())
+        .filter(Boolean);
+
+      if (queue.length > 0) {
+        const nextSrc = queue.shift();
+        img.dataset.fallbackQueue = queue.join('|');
+        img.src = nextSrc;
+        return;
+      }
+
+      img.dataset.fallbackQueue = '';
+      img.classList.add('hidden');
+
+      const fallbackSvgId = img.dataset.svgFallback;
+      if (fallbackSvgId) {
+        const svgEl = document.getElementById(fallbackSvgId);
+        if (svgEl) {
+          svgEl.classList.remove('hidden');
+        }
+      }
+    }
+
     /**
      * สลับโหมดการแสดงผลระหว่าง Royal Mascot View และ Clean Card View
      */
